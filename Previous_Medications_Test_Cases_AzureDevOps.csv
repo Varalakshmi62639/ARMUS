@@ -1,0 +1,46 @@
+ID,Work Item Type,Title,Test Step,Step Action,Step Expected,Area Path,Assigned To,State
+,Test Case,Check the position of Set as Previous on a current medication row,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Sign in to CareFlow as a care team user with permission to access Medications. Open the chart of a test patient with two current medications eligible for all three actions. Go to Medical History > Medications.","Both medications appear in Current Medications.",,,
+,,,2,"Hover over the first medication and read the action labels from left to right.","The actions appear in this order: View, Modify & Save | Set as Previous | Void Medication.",,,
+,,,3,"Move the pointer to the second medication and click the middle action.","Set as Previous appears between the same two actions and opens the dialog for the second medication.",,,
+,Test Case,Check that the required Details field replaces Comments,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"In Current Medications, hover over a medication and select Set as Previous.","The dialog shows Details as a required field. The former Comments label is no longer displayed in this dialog.",,,
+,,,2,"Enter 'Reviewed with patient, follow-up pending.' in Details.","The field displays the full text, including the comma and period.",,,
+,,,3,"Replace 'pending' with 'complete' and move focus to another field.","Details displays 'Reviewed with patient, follow-up complete.' without losing the edit.",,,
+,,,4,"Paste the same long test note into Details and into Comments in the previous release. Compare the displayed text and any validation.","Details accepts the same characters and applies the same length restrictions, if any, as the former Comments field.",,,
+,Test Case,Check that blank Details prevents saving a medication as previous,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Set as Previous for a current medication not already in Previous Medications. Enter a valid Reason setting as Previous and End Date. Leave Details blank.","Details is the only required field left incomplete.",,,
+,,,2,"Attempt to save.","The dialog identifies Details as required and prevents saving. The medication is not moved to Previous Medications.",,,
+,,,3,"Enter text in Details, delete all of it, and attempt to save again.","Clearing the text makes Details invalid again. The medication remains in Current Medications.",,,
+,,,4,"Enter 'Patient confirmed the change.' in Details and click Save.","The required-field issue is resolved. The medication leaves Current Medications and appears once in Previous Medications.",,,
+,Test Case,Check the existing Reason setting as Previous field,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Set as Previous for a current medication and compare Reason setting as Previous with the previous release for the same test data.","The field is available with the same initial value, available reasons, and required or optional setting.",,,
+,,,2,"Choose an available reason, set a valid End Date, and enter 'Reviewed at follow-up.' in Details.","The selected reason, date, and text are displayed in their respective fields.",,,
+,,,3,"Change Reason setting as Previous to a different available reason.","The new reason replaces the first selection. End Date and Details retain their values.",,,
+,Test Case,Check the existing End Date calendar in Set as Previous,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Set as Previous for a current medication and click the End Date calendar control.","The calendar opens. Its initial date and selectable dates match the existing calendar for the same medication.",,,
+,,,2,"Choose a valid date, then enter a reason and Details.","End Date displays the selected calendar date in the existing date format.",,,
+,,,3,"Reopen the calendar and select another permitted date.","End Date displays the new date. The reason and Details remain unchanged.",,,
+,,,4,"In both the current and previous releases, try the same dates at and just outside any configured date limits.","The same dates are allowed or restricted, and existing date validation is unchanged.",,,
+,Test Case,Check that Save moves only the selected medication to Previous Medications,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Medical History > Medications for a patient with at least two current medications. Note both lists and choose a current medication not already in Previous Medications.","The selected medication can be identified by its name and strength in Current Medications only.",,,
+,,,2,"Hover over the selected row and click Set as Previous. Choose a valid reason and End Date, enter 'Change confirmed with patient.' in Details, and note all three values.","The dialog shows the completed information for the selected medication.",,,
+,,,3,"Click Save and check Current Medications.","The dialog closes. The selected medication is removed from Current Medications and all other current medications remain unchanged.",,,
+,,,4,"Open Previous Medications and review the newly added entry.","The medication appears once with the same name and strength. Reason setting as Previous, End Date, and Details match the saved values. Existing previous medications are unchanged.",,,
+,Test Case,Check that Previous Medications retains the final values after reopening the chart,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Set as Previous for a current medication. Choose a reason and an End Date and enter 'Initial note.' in Details.","The dialog displays the initial entries.",,,
+,,,2,"Change the reason, choose a different valid End Date other than today, and replace Details with 'Confirmed during follow-up, record updated.' Note the final values.","The dialog shows only the revised reason, date, and text.",,,
+,,,3,"Click Save and review the medication in Previous Medications.","The saved reason and full Details text match the final entries. End Date is the selected date, not the save date.",,,
+,,,4,"Close and reopen the patient's chart. Go to Medical History > Medications and review both lists.","The medication remains in Previous Medications only. The final reason, End Date, and Details are unchanged.",,,
+,Test Case,Check that each previous medication retains its own history,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"For a patient with two distinct current medications, use Set as Previous on the first. Choose a reason and End Date, enter 'First review.' in Details, and save.","The first medication appears in Previous Medications with its own reason, date, and Details. The second medication is still current.",,,
+,,,2,"Use Set as Previous on the second medication. Choose a different valid reason and End Date, enter 'Second review.' in Details, and save.","The second medication moves to Previous Medications without replacing the first entry.",,,
+,,,3,"Refresh the chart and compare the two previous medications with the values entered for each.","Each medication appears once with its own reason, End Date, and Details. Neither appears in Current Medications.",,,
+,Test Case,Check Cancel with required Details left blank,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Note the patient's Current Medications and Previous Medications. Open Set as Previous for a current medication and leave Details blank.","The dialog opens with Cancel available.",,,
+,,,2,"Click Cancel without completing the required fields.","The dialog closes without requiring Details or saving a change.",,,
+,,,3,"Refresh Medical History > Medications and compare both lists with their original contents.","The selected medication remains in Current Medications. No entry was added to Previous Medications.",,,
+,Test Case,Check that Cancel discards completed Set as Previous information,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Set as Previous for a current medication. Note the initial field values, choose a reason and End Date different from the defaults, and enter 'Do not save this note.' in Details.","The dialog shows all three unsaved values.",,,
+,,,2,"Click Cancel and confirm discarding changes if prompted.","The dialog closes. The medication remains in Current Medications and no new entry appears in Previous Medications.",,,
+,,,3,"Reopen the patient's chart and select Set as Previous for the same medication.","The dialog shows its original defaults. The canceled reason, End Date, and Details were not saved.",,,

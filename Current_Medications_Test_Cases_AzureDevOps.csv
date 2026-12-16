@@ -1,0 +1,49 @@
+ID,Work Item Type,Title,Test Step,Step Action,Step Expected,Area Path,Assigned To,State
+,Test Case,Check that saving a medication adds it to Current Medications,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Sign in to CareFlow with permission to access Medical History > Medications. Open a test patient's chart and go to Medical History > Medications.","Current Medications and the Add Medication action are available for the selected patient.",,,
+,,,2,"Note the existing rows and click Add Medication. Choose a medication not on the list, complete all required fields, and enter the applicable optional details.","The Add Medication form shows the entered values and is ready to save.",,,
+,,,3,"Click Save and check Current Medications.","The new medication appears once for the selected patient. The existing rows are unchanged.",,,
+,,,4,"Reopen the patient's chart and compare the new row with the saved details.","Medication Name, Strength, Route, Units/Quantity, Frequency, Indication & Max Dose - per provider, Follow-up Needed, and Ordering Provider match the saved values.",,,
+,Test Case,Check the Current Medications columns and their order,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Medical History > Medications for a patient with at least one current medication. Read the Current Medications headers from left to right.","The 14 columns appear in this order: Medication Name | Strength | Route | Units/Quantity | Frequency | PRN | OTC | Indication & Max Dose - per provider | Follow-up Needed | Ordering Provider | Patient Reports | Status | Confirmed with Patient | Comments.",,,
+,,,2,"Inspect the full header row, scrolling horizontally if needed.","Start Date and Last Fill Date are no longer displayed. Source and Imported Date are not displayed.",,,
+,Test Case,Check the OTC checkbox independently of PRN,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"In Medical History > Medications, click Add Medication and complete the required fields. Select OTC, clear PRN, and save.","The medication appears in Current Medications with OTC checked and PRN unchecked.",,,
+,,,2,"Add a different medication with OTC cleared and PRN selected. Click Save.","The second row shows OTC unchecked and PRN checked. The first row is unchanged.",,,
+,,,3,"Save one more medication with both options selected and another with neither selected.","Both checkboxes are checked for the third medication and unchecked for the fourth.",,,
+,,,4,"Refresh Current Medications and compare the OTC and PRN columns.","OTC uses the same checkbox style as PRN. Each row retains its own saved checkbox states.",,,
+,Test Case,Check the Patient Reports column name and saved value,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Medical History > Medications > Add Medication. Complete the other required fields and select Not Taking – Side Effects in Patient Reports.","Patient Reports shows the full selected reason.",,,
+,,,2,"Click Save and check the header between Ordering Provider and Status in Current Medications.","The header reads Patient Reports. There is no Patient Taking? column.",,,
+,,,3,"Compare the saved row with the selection made during entry, then refresh the list.","Patient Reports shows Not Taking – Side Effects in full, not just Not Taking, both before and after refresh.",,,
+,Test Case,Check the status of manually entered medications,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"In Medical History > Medications, manually add and save a medication with OTC cleared. Inspect its Status in Current Medications.","Status displays Reviewed and Confirmed.",,,
+,,,2,"Manually add and save a different medication with OTC selected and a different Patient Reports value. Reopen Current Medications.","Both rows display Reviewed and Confirmed in Status. Each row retains its own Patient Reports value.",,,
+,Test Case,Check the Confirmed with Patient timestamp at save,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"In Medical History > Medications, note the time when opening Add Medication and enter the required details.","The medication details are ready to save.",,,
+,,,2,"Wait until the next minute. Record the date and time immediately before clicking Save and when the new row appears in Current Medications.","Confirmed with Patient shows the save date and time within the recorded interval, using CareFlow's time zone and displayed precision, not the time the form opened.",,,
+,,,3,"In a later minute, save another medication and note its save time.","The second row shows its own save timestamp. The first medication's timestamp has not changed.",,,
+,,,4,"Reopen the patient's chart later without editing either medication.","Confirmed with Patient still shows each medication's original save timestamp, not the time the chart was reopened.",,,
+,Test Case,Check the Comments indicator with and without comments,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"In Medical History > Medications, add a medication, enter a comment, and save.","A square-box indicator in the Comments column shows that the medication has comments.",,,
+,,,2,"Add a different medication, leave Comments blank, and save.","The second row does not indicate that comments are available. The first row still shows its comments indicator.",,,
+,,,3,"Hover over the first medication, select View, Modify & Save, clear the comment, and save. Refresh Current Medications.","Neither medication indicates that comments are available.",,,
+,Test Case,Check sort icons and sorting in Current Medications,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Current Medications with at least three medications with different names, quantities, and confirmation times. Note the row details and inspect the headers.","A sort icon is available for each sortable column.",,,
+,,,2,"Use the sort icon on a column with distinct values to sort in ascending order.","The rows are ordered by the selected column from A to Z, lowest to highest, or earliest to latest, as applicable.",,,
+,,,3,"Use the same icon to sort in descending order.","The rows are ordered by the selected column from Z to A, highest to lowest, or latest to earliest, as applicable.",,,
+,,,4,"Repeat both directions for each remaining sortable column. Compare the results with the original rows.","Each sort uses the selected column's values. For sortable checkbox columns, checked and unchecked groups switch order. No rows are lost or duplicated, and each medication retains its own details.",,,
+,Test Case,Check medication actions on row hover,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Current Medications for a patient with two medications eligible for all three actions. Hover over the first row.","The row displays the action icons for View, Modify & Save, Set as Previous, and Void Medication.",,,
+,,,2,"Hover over each icon to read its label without selecting it.","View, Modify & Save replaces Edit Medication. The other two icons are labeled Set as Previous and Void Medication.",,,
+,,,3,"Move the pointer to the second medication row.","The actions appear on the second row instead of the first.",,,
+,Test Case,"Check that Medication Name and Strength are read-only in View, Modify & Save",,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"In Current Medications, note a medication's name and strength. Hover over its row and select View, Modify & Save.","The selected medication opens with its saved name, strength, and other details.",,,
+,,,2,"Try to type, paste, or select a different Medication Name.","Medication Name cannot be changed and retains its saved value.",,,
+,,,3,"Try to type, paste, or select a different Strength.","Strength cannot be changed and retains its saved value.",,,
+,Test Case,Check that saving changes updates only the selected current medication,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Current Medications for a patient with at least two manually entered medications. Note the row count and details. Hover over a medication without comments and select View, Modify & Save.","The form shows the selected medication's saved details.",,,
+,,,2,"Change Route, Units/Quantity, and Frequency to other valid values. Change the PRN and OTC selections.","Each applicable field accepts the change and shows its new value.",,,
+,,,3,"Update Indication & Max Dose - per provider, Follow-up Needed, Ordering Provider, and Patient Reports as applicable. Add a comment.","The form shows the new values and comment. Medication Name and Strength remain unchanged.",,,
+,,,4,"Click Save and compare the updated row in Current Medications with the edited values.","The same medication shows the updated details, checkbox states, and Patient Reports selection. The Comments square-box indicator appears. Medication Name and Strength are unchanged.",,,
+,,,5,"Refresh the list and reopen the edited medication using View, Modify & Save.","The saved changes, including the comment text, persist. The row count is unchanged, the medication appears only once, and the other medications are unchanged.",,,

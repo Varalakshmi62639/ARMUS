@@ -1,0 +1,46 @@
+ID,Work Item Type,Title,Test Step,Step Action,Step Expected,Area Path,Assigned To,State
+,Test Case,Check the Search bar in Previous Medications,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Sign in to CareFlow as a care team user with Medical History access. Open the chart of a test patient with several previous medications.","The patient's chart opens and Medical History is available.",,,
+,,,2,"Go to Medical History > Medications > Previous Medications.","A Search bar is displayed for Previous Medications. With the field empty, the complete list of previous medications is displayed.",,,
+,,,3,"Compare entering, editing, and clearing a name here with the same interactions in another CareFlow medication search.","The shared search controls work the same way. The user can enter, edit, and clear the text without leaving Previous Medications.",,,
+,Test Case,Check Previous Medications search by full brand name,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Previous Medications for a test patient with one entry each for Tylenol, Advil, and Zyrtec.","All three entries are displayed before searching.",,,
+,,,2,"Enter 'Tylenol' in Search.","Only the Tylenol entry is displayed. Advil and Zyrtec are hidden.",,,
+,,,3,"Replace 'Tylenol' with 'Advil' in the same field.","Only Advil is displayed. The previous Tylenol result is no longer shown.",,,
+,Test Case,Check partial brand name matches for repeated medication entries,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Previous Medications for a patient with two Tylenol entries with different End Dates and one Motrin entry. Note both End Dates.","The two Tylenol entries are distinguishable by End Date.",,,
+,,,2,"Enter 'Tyl' in Search.","Both Tylenol entries are displayed, each with its original End Date. Motrin is hidden.",,,
+,,,3,"Replace 'Tyl' with 'lenol' to match text within the brand name.","Both Tylenol entries still appear once each. Neither entry is merged with the other or duplicated.",,,
+,Test Case,Check full generic name search across different brands,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Previous Medications for a patient with Advil and Motrin linked to ibuprofen and Tylenol linked to acetaminophen.","The unfiltered list contains all three brand entries.",,,
+,,,2,"Enter the full generic name 'ibuprofen' in Search.","Advil and Motrin are both displayed because they share the matching generic name. Tylenol is hidden.",,,
+,,,3,"Replace 'ibuprofen' with 'acetaminophen'.","Only Tylenol is displayed, even though the search term is not part of its brand name.",,,
+,Test Case,Check partial generic name results as the search text changes,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Previous Medications for a patient with metformin, metoprolol, and lisinopril.","All three medications are displayed with Search empty.",,,
+,,,2,"Type 'met' in Search.","Metformin and metoprolol are displayed. Lisinopril is hidden.",,,
+,,,3,"Append 'fo' so the search term reads 'metfo'.","The results narrow to metformin without refreshing the chart.",,,
+,,,4,"Delete 'fo' so the search term reads 'met' again.","Metoprolol reappears alongside metformin. Lisinopril remains hidden.",,,
+,,,5,"Replace 'met' with 'pril'.","Only lisinopril is displayed because its generic name contains 'pril'.",,,
+,Test Case,Check that search is limited to Previous Medications,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Medical History > Medications for a patient with Lipitor only in Current Medications and Advil only in Previous Medications.","Lipitor is current and Advil is previous.",,,
+,,,2,"Enter 'Lipitor' in the Previous Medications Search bar.","Previous Medications shows No Results Found. The current Lipitor entry is not included in the results.",,,
+,,,3,"Replace 'Lipitor' with 'Advil' and check both sections.","Previous Medications shows Advil. The Current Medications list is unaffected by the search.",,,
+,Test Case,Check No Results Found and recovery when the search term is corrected,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"In Previous Medications for a patient with a metformin entry, search for 'metformin'.","The matching metformin entry is displayed.",,,
+,,,2,"Append 'zzz' to make the nonmatching term 'metforminzzz'.","No Results Found is displayed instead of medication rows. The previous match is no longer visible.",,,
+,,,3,"Delete only the trailing 'zzz'.","The message disappears and the metformin entry is displayed again without clearing the entire field.",,,
+,Test Case,Check that clearing Search restores the complete Previous Medications list,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Previous Medications with several different medications. Record the total count and the name, strength, and End Date of each entry, including any outside the initial view.","The complete unfiltered list is available for comparison.",,,
+,,,2,"Search for a partial name that matches only some entries.","Only the matching entries are displayed.",,,
+,,,3,"Clear all text from Search and compare the list with the original entries.","Search is empty. Every original entry is available again with the same strength and End Date, and the total count matches.",,,
+,,,4,"Enter 'zznomatch' and confirm that no previous medication matches.","No Results Found is displayed and no medication rows are shown.",,,
+,,,5,"Clear the nonmatching term.","The message disappears. The complete original list returns without missing or duplicate entries.",,,
+,Test Case,Check existing medication actions on filtered results,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open Previous Medications and choose two entries that share a search term not present in the first row. Note each entry's name, strength, End Date, available actions, and which actions are enabled.","The two entries and their permitted actions can be identified before filtering.",,,
+,,,2,"Search for the shared term and inspect the actions on each matching row.","The original first row is hidden. Each matching entry has the same actions and enabled states as before the search.",,,
+,,,3,"Open an existing action that displays medication information or requests confirmation on the first filtered row.","The usual view or dialog opens for the selected medication, not the row that occupied that position before filtering.",,,
+,,,4,"Close or cancel without saving. Repeat for the other matching entry and the remaining actions that can be opened without committing a change.","Each action follows its existing workflow for the correct medication. Closing or canceling leaves the medication unchanged.",,,
+,Test Case,Check that searching does not change medication data,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,"Open a test patient's Current Medications and Previous Medications. Record each list's count and entries, including names, strengths, statuses, and saved values for Reason setting as Previous, End Date, and Details where applicable.","The original records and their list membership are available for comparison.",,,
+,,,2,"In Previous Medications, search by brand name, change to a partial generic name, enter a nonmatching term, and clear Search. Do not select any medication action.","Only the displayed results change. Clearing Search restores the original previous medications.",,,
+,,,3,"Close and reopen the patient's chart. Compare both medication lists and their saved details with the original records.","The counts, list membership, statuses, and saved values are identical. No medication was added, modified, moved, voided, duplicated, or removed.",,,

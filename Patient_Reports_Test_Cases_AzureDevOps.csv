@@ -1,0 +1,39 @@
+ID,Work Item Type,Title,Test Step,Step Action,Step Expected,Area Path,Assigned To,State
+,Test Case,Check that Add Medication opens from Medical History,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,Sign in to CareFlow as a care team user with Medical History access and open a test patient's chart.,The selected patient's chart opens.,,,
+,,,2,Go to Medical History > Medications.,The Medications section shows Add Medication.,,,
+,,,3,Click Add Medication.,The Add Medication modal opens for the selected patient.,,,
+,Test Case,Check the Patient Reports label and required dropdown,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,Open Medical History > Medications and click Add Medication.,The Add Medication modal opens.,,,
+,,,2,Check the medication details.,Patient Reports is marked as required and the old Patient Taking? label is no longer displayed.,,,
+,,,3,Open Patient Reports and select a value.,A dropdown opens and the selected value appears in the field.,,,
+,Test Case,Check that Patient Reports retains the existing options,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,Open Medical History > Medications > Add Medication and expand Patient Reports.,The dropdown displays the available options.,,,
+,,,2,Compare the options with the applicable Patient Taking? values from the previous release.,All applicable existing values are still available alongside the new reasons.,,,
+,Test Case,Check the six new Not Taking reasons in Patient Reports,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,Open Medical History > Medications > Add Medication and expand Patient Reports.,The Patient Reports dropdown opens.,,,
+,,,2,Check the new options against the six expected labels.,Not Taking – Financial reason; Not Taking – Side Effects; Not Taking – Doesn't agree med is needed; Not Taking – Cultural or religious reasons; Not Taking – Completed short-term Rx; Not Taking – Provider instructed to stop are each available as separate options.,,,
+,Test Case,Check that a missing Patient Reports value prevents saving,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,Open Medical History > Medications and click Add Medication.,The Add Medication modal opens.,,,
+,,,2,Enter a medication not already in Current Medications and complete all required fields except Patient Reports.,Patient Reports is the only required field without a value.,,,
+,,,3,Attempt to save the medication.,The medication is not saved and a prompt identifies Patient Reports as required.,,,
+,,,4,Click Cancel and refresh Current Medications.,The attempted medication is not listed.,,,
+,Test Case,Check that selecting an existing Patient Reports value resolves validation and saves the medication,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,Open Medical History > Medications > Add Medication. Complete all other required fields and attempt to save without selecting Patient Reports.,The system prompts for Patient Reports and prevents saving.,,,
+,,,2,Select an existing Patient Reports value from the previous release and click Save.,The validation issue is resolved and the medication appears once in Current Medications.,,,
+,,,3,Refresh the chart and inspect the saved record in Current Medications.,The medication retains the exact existing value selected.,,,
+,Test Case,Check that each new Not Taking reason is saved in Current Medications,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,Open Medical History > Medications > Add Medication and complete all other required fields for a new test medication.,The medication details are ready for a Patient Reports selection.,,,
+,,,2,Select Not Taking – Financial reason and click Save.,The medication appears in Current Medications with Not Taking – Financial reason.,,,
+,,,3,Refresh the chart and inspect the saved medication in Current Medications.,The record retains the full selected reason rather than just Not Taking.,,,
+,,,4,Repeat steps 1 through 3 with a different test medication for each remaining reason: Not Taking – Side Effects; Not Taking – Doesn't agree med is needed; Not Taking – Cultural or religious reasons; Not Taking – Completed short-term Rx; Not Taking – Provider instructed to stop.,After refresh each medication retains its own exact selected reason in Current Medications.,,,
+,Test Case,Check that only the final Patient Reports selection is saved,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,Open Medical History > Medications > Add Medication. Complete the other required fields and select Not Taking – Financial reason.,Patient Reports displays Not Taking – Financial reason.,,,
+,,,2,Change Patient Reports to Not Taking – Side Effects before saving.,The new selection replaces the first one.,,,
+,,,3,Click Save and refresh Current Medications.,The medication appears once and its Patient Reports value is Not Taking – Side Effects only.,,,
+,Test Case,Check that Cancel discards all medication entry changes,,,,Care Management,Varalakshmi Chittimanni <Varalakshmi.Chittimanni@healthcatalyst.com>,Design
+,,,1,Open Medical History > Medications. Note the current records and click Add Medication.,The Add Medication modal opens.,,,
+,,,2,Enter a new medication and complete all required fields. Change the dose and switch Patient Reports from Not Taking – Side Effects to Not Taking – Provider instructed to stop.,The modal displays the updated dose and reason.,,,
+,,,3,Click Cancel.,The modal closes without adding a medication.,,,
+,,,4,Refresh Current Medications and compare the records with the original list.,No new medication appears and the existing records are unchanged.,,,
+,,,5,Click Add Medication again.,The form opens in its initial state with no medication details or Patient Reports selection carried over from the canceled entry.,,,
